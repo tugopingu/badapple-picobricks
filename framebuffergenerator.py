@@ -11,6 +11,7 @@
 import numpy as np
 import cv2
 import sys
+import dithering
 
 badapple = cv2.VideoCapture("badapple.webm")
 
@@ -28,7 +29,8 @@ while badapple.isOpened():
     ret, frame = badapple.read()
     if ret:
         gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-        ret, binary = cv2.threshold(gray, 127, 1, cv2.THRESH_BINARY)
+        dither = dithering.dither(gray)
+        ret, binary = cv2.threshold(dither, 127, 1, cv2.THRESH_BINARY)
         xor_delta = prev_binary ^ binary
 
         flat_xor = xor_delta.flatten(order="F")
